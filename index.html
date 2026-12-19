@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maquette de votre futur site</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Georgia,serif;background:var(--bg);color:var(--tx);transition:background .3s,color .3s;line-height:1.6}
+[data-v="1"]{--bg:#f7f4ee;--tx:#2b2620;--ac:#1f4d3a;--ca:#fff;--hf:Georgia,serif;--bf:Georgia,serif;--r:2px}
+[data-v="2"]{--bg:#ffffff;--tx:#14213d;--ac:#2563eb;--ca:#f1f5f9;--hf:system-ui,sans-serif;--bf:system-ui,sans-serif;--r:14px}
+[data-v="3"]{--bg:#16110d;--tx:#f5ede0;--ac:#ff6b35;--ca:#241b14;--hf:Impact,'Arial Black',sans-serif;--bf:system-ui,sans-serif;--r:0}
+body{font-family:var(--bf)}
+h1,h2,h3{font-family:var(--hf);line-height:1.1}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 20px;background:#111;color:#fff;font:14px system-ui,sans-serif}
+.bar button{border:1px solid #888;background:transparent;color:#fff;padding:7px 14px;border-radius:99px;cursor:pointer;font:inherit}
+.bar button[aria-pressed=true]{background:#fff;color:#111}
+.bar button:focus-visible,a:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw}
+nav b{font:700 1.3rem var(--hf)}
+nav a{margin-left:20px;color:inherit;text-decoration:none}
+.hero{padding:9vh 6vw 10vh;max-width:900px}
+.hero h1{font-size:clamp(2.4rem,7vw,5rem);margin-bottom:18px}
+.hero p{max-width:55ch;font-size:1.15rem;margin-bottom:28px}
+.btn{display:inline-block;background:var(--ac);color:#fff;padding:14px 26px;border-radius:var(--r);text-decoration:none;font-weight:600}
+section{padding:7vh 6vw}
+section h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:var(--ca);padding:26px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--tx) 14%,transparent)}
+.card h3{margin-bottom:8px;font-size:1.3rem}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.contact a{color:var(--ac);font-weight:700;font-size:1.25rem;text-decoration:none;word-break:break-all}
+footer{padding:30px 6vw;opacity:.6;font-size:.85rem}
+#lock{max-width:520px;margin:18vh auto;padding:0 24px;font-family:system-ui,sans-serif}
+#lock h1{margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-v="1">
+<div id="lock" hidden></div>
+
+<template id="site">
+<div class="bar">
+  <span id="who"></span>
+  <span role="group" aria-label="Choisir une version">
+    <button data-go="1" aria-pressed="true">Version Classique</button>
+    <button data-go="2" aria-pressed="false">Version Moderne</button>
+    <button data-go="3" aria-pressed="false">Version Audacieuse</button>
+  </span>
+</div>
+<nav><b>Votre entreprise</b><span><a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#contact">Contact</a></span></nav>
+<header class="hero" id="accueil">
+  <h1>Votre savoir-faire mérite un site à sa hauteur.</h1>
+  <p>Voici un aperçu de ce que vos clients verront : une présentation claire de votre activité, vos services et un moyen simple de vous joindre.</p>
+  <a class="btn" href="#contact">Nous contacter</a>
+</header>
+<section id="services">
+  <h2>Nos services</h2>
+  <div class="grid">
+    <div class="card"><h3>Service principal</h3><p>Décrivez ici votre activité phare en deux phrases, avec ce qui vous distingue.</p></div>
+    <div class="card"><h3>Sur mesure</h3><p>Présentez vos prestations personnalisées et la façon dont vous accompagnez vos clients.</p></div>
+    <div class="card"><h3>Après-vente</h3><p>Rassurez vos visiteurs sur le suivi et la qualité de votre service.</p></div>
+  </div>
+</section>
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="contact">
+    <div class="card"><h3>E-mail</h3><a href="mailto:bapt5255@gmail.com">bapt5255@gmail.com</a></div>
+    <div class="card"><h3>Téléphone</h3><a href="tel:+33600000000">06 00 00 00 00</a></div>
+  </div>
+</section>
+<footer>Maquette de démonstration, non contractuelle.</footer>
+</template>
+
+<script>
+(function(){
+  var SECRET="change-moi-123"; // doit être identique dans generateur.html
+  function h(s){var x=2166136261;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}return (x>>>0).toString(36)}
+  function lock(t,m){var l=document.getElementById("lock");l.hidden=false;l.innerHTML="<h1></h1><p></p>";l.children[0].textContent=t;l.children[1].textContent=m}
+  function check(){
+    var tok=new URLSearchParams(location.search).get("t");
+    if(!tok) return {e:"Accès privé",m:"Ce site se consulte uniquement avec le lien personnel qui vous a été envoyé."};
+    var p=tok.split(".");
+    try{
+      var data=decodeURIComponent(escape(atob(p[0].replace(/-/g,"+").replace(/_/g,"/"))));
+      if(h(data+SECRET)!==p[1]) throw 0;
+      var o=JSON.parse(data);
+      if(Date.now()>o.e) return {e:"Lien expiré",m:"Ce lien n'est plus valide. Contactez bapt5255@gmail.com pour en recevoir un nouveau."};
+      return {ok:o};
+    }catch(x){return {e:"Lien invalide",m:"Ce lien n'est pas reconnu. Vérifiez que vous l'avez copié en entier."}}
+  }
+  var r=check();
+  if(!r.ok){lock(r.e,r.m);return}
+  document.body.appendChild(document.getElementById("site").content.cloneNode(true));
+  document.getElementById("who").textContent="Maquette préparée pour "+r.ok.n;
+  document.querySelectorAll("[data-go]").forEach(function(b){
+    b.onclick=function(){
+      document.body.dataset.v=b.dataset.go;
+      document.querySelectorAll("[data-go]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+    }
+  });
+  document.addEventListener("contextmenu",function(e){e.preventDefault()});
+})();
+</script>
+</body>
+</html>
