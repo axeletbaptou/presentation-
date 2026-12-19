@@ -6,45 +6,75 @@
 <title>Création de sites web pour entreprises</title>
 <style>
 *{box-sizing:border-box;margin:0}
-body{font-family:system-ui,sans-serif;background:#faf8f5;color:#1d1b18;line-height:1.6}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f3f6fc;color:#12203f;line-height:1.65;font-size:18px}
 a{color:inherit}
-:focus-visible{outline:3px solid #e07a00;outline-offset:2px}
-.wrap{max-width:1000px;margin:0 auto;padding:0 6vw}
-header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
-header.top b{font-size:1.2rem}
-header.top a{margin-left:20px;text-decoration:none}
-.hero{padding:10vh 0 8vh}
-.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.05;margin-bottom:20px;max-width:16ch}
-.hero p{max-width:52ch;font-size:1.15rem;margin-bottom:28px}
-.btn{display:inline-block;background:#1d1b18;color:#fff;padding:14px 26px;text-decoration:none;font-weight:600;border:0;font:inherit;cursor:pointer}
-section{padding:7vh 0;border-top:1px solid #ddd5c8}
-h2{font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
-.grid h3{margin-bottom:6px}
-.grid div{border-left:3px solid #e07a00;padding-left:16px}
-.contact a{font-size:1.4rem;font-weight:700;display:block;margin-bottom:8px;text-decoration:none}
-form{display:flex;gap:10px;flex-wrap:wrap;max-width:640px}
-input{flex:1 1 260px;padding:13px;font:inherit;border:1px solid #1d1b18;background:#fff}
+:focus-visible{outline:3px solid #7c3aed;outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 6vw}
+header.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(243,246,252,.85);border-bottom:1px solid #e1e8f5}
+.topin{display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;font-size:1.3rem;background:linear-gradient(90deg,#2563eb,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.top nav a{margin-left:22px;text-decoration:none;color:#5a6785;font-size:.95rem}
+header.top nav a:hover{color:#2563eb}
+.hero{position:relative;padding:12vh 0 10vh}
+.hero::before{content:"";position:absolute;z-index:-1;right:-8vw;top:4vh;width:520px;height:520px;max-width:80vw;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.22),rgba(37,99,235,.14) 55%,transparent 72%)}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.2rem);line-height:1.04;letter-spacing:-.02em;margin-bottom:26px;max-width:15ch}
+.hero p{max-width:50ch;font-size:1.25rem;color:#5a6785;margin-bottom:34px}
+.btn{display:inline-block;background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;padding:16px 32px;border-radius:99px;text-decoration:none;font-weight:600;border:0;font:inherit;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(37,99,235,.3)}
+.btn.ghost{background:#fff;color:#12203f;border:1.5px solid #e1e8f5;margin-left:10px}
+#vitrine section{padding:9vh 0;scroll-margin-top:70px}
+#vitrine h2{font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.01em;line-height:1.1;margin-bottom:14px}
+.lead{color:#5a6785;max-width:56ch;margin-bottom:42px;font-size:1.15rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px}
+.vc{background:#fff;border:1.5px solid #e1e8f5;border-radius:22px;padding:32px;transition:transform .28s,box-shadow .28s}
+.vc:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(37,99,235,.16)}
+.vc h3{font-size:1.35rem;margin-bottom:8px}
+.vc p{color:#5a6785}
+.ic{width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,#2563eb,#7c3aed);margin-bottom:20px}
+.price{display:flex;flex-direction:column}
+.price .amt{font-size:3.4rem;font-weight:800;letter-spacing:-.03em;line-height:1;margin:14px 0 4px}
+.price .amt small{font-size:1.1rem;font-weight:600;opacity:.7;letter-spacing:0}
+.price .sub{opacity:.75;margin-bottom:22px}
+.price ul{list-style:none;padding:0}
+.price li{padding:9px 0 9px 28px;position:relative;border-top:1px solid rgba(127,127,160,.2)}
+.price li::before{content:"✓";position:absolute;left:0;font-weight:700;color:#2563eb}
+.price.pro{background:linear-gradient(145deg,#2563eb,#7c3aed);color:#fff;border-color:transparent}
+.price.pro li::before{color:#fff}.price.pro p{color:#e8e4ff}
+.price.pro:hover{box-shadow:0 20px 44px rgba(124,58,237,.4)}
+.tag{align-self:flex-start;font-size:.8rem;background:rgba(255,255,255,.22);padding:4px 12px;border-radius:99px;margin-bottom:6px}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 260px;padding:15px 20px;font:inherit;border:1.5px solid #cfd9ee;border-radius:99px;background:#fff}
 #err{margin-top:12px;color:#b00020;min-height:1.5em}
-footer{padding:30px 0;opacity:.6;font-size:.85rem}
+.contact a{font-size:1.5rem;font-weight:700;text-decoration:none;color:#2563eb;word-break:break-all}
+footer{padding:36px 0;color:#5a6785;font-size:.85rem}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:640px){header.top nav a{margin:0 14px 0 0}.btn.ghost{margin:12px 0 0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* ---- maquette ---- */
 #mock{display:none;position:relative;isolation:isolate}
 #mock[data-v="1"]{--bg:#f6f1e7;--tx:#26221b;--mu:#6b6355;--ac:#1f4d3a;--ac2:#b8893b;--ca:#fffdf8;--bd:#d9cfbb;--hf:Georgia,'Times New Roman',serif;--bf:Georgia,serif;--r:3px;--sh:0 14px 30px rgba(60,45,20,.16)}
 #mock[data-v="2"]{--bg:#f3f6fc;--tx:#12203f;--mu:#5a6785;--ac:#2563eb;--ac2:#7c3aed;--ca:#fff;--bd:#e1e8f5;--hf:system-ui,-apple-system,'Segoe UI',sans-serif;--bf:system-ui,-apple-system,'Segoe UI',sans-serif;--r:22px;--sh:0 20px 40px rgba(37,99,235,.18)}
-#mock[data-v="3"]{--bg:#0d0b14;--tx:#f3eefc;--mu:#a79fbd;--ac:#ff5fa2;--ac2:#5ee0ff;--ca:rgba(255,255,255,.06);--bd:rgba(255,255,255,.16);--hf:system-ui,-apple-system,'Segoe UI',sans-serif;--bf:system-ui,-apple-system,'Segoe UI',sans-serif;--r:18px;--sh:0 18px 40px rgba(255,95,162,.25)}
+#mock[data-v="3"]{--bg:#121417;--tx:#f1ece2;--mu:#a9a294;--ac:#c9a24a;--ac2:#8a6a2a;--ca:#1b1e22;--bd:#2d3138;--hf:Georgia,'Times New Roman',serif;--bf:system-ui,-apple-system,'Segoe UI',sans-serif;--r:10px;--sh:0 18px 36px rgba(0,0,0,.55)}
+#mock[data-v="3"] .mbtn,#mock[data-v="3"] .cta,#mock[data-v="3"] .cta a{color:#15130e}
 #mock{background:var(--bg);color:var(--tx);min-height:100vh;font-family:var(--bf);font-size:18px;line-height:1.65;transition:background .4s,color .4s}
 #mock h1,#mock h2,#mock h3{font-family:var(--hf);line-height:1.08;font-weight:700;letter-spacing:-.01em}
-#trail{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:none}
-#mock[data-v="3"] #trail{display:block}
-#mock .page{position:relative;z-index:1}
+#mock[data-v="3"] #mock .page{position:relative;z-index:1}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
 .bar{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 24px;background:#111;color:#fff;font:14px system-ui,sans-serif}
 .bar button{border:1px solid #888;background:transparent;color:#fff;padding:8px 16px;border-radius:99px;cursor:pointer;font:inherit}
 .bar button[aria-pressed=true]{background:#fff;color:#111}
 .in{max-width:1200px;margin:0 auto;padding:0 6vw}
-.mnav{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
-.mnav b{font:700 1.6rem var(--hf)}
-.mnav span{color:var(--mu);display:flex;gap:28px}
+.mnavw{position:sticky;top:var(--bh,58px);z-index:15;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.mnav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:12px;padding-bottom:12px}
+.mnav b{font:700 1.5rem var(--hf)}
+.mnav nav{display:flex;gap:6px;flex-wrap:wrap}
+.mnav nav a{padding:9px 18px;border-radius:99px;text-decoration:none;color:var(--mu);font-size:.95rem;border:1.5px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.mnav nav a:hover{background:var(--ca);color:var(--tx);border-color:var(--bd)}
+#mhome,#mserv,#mreal,#mcontact{scroll-margin-top:calc(var(--bh,58px) + 80px)}
 .mhero{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center;padding:9vh 0 12vh}
 .mhero h1{font-size:clamp(2.8rem,6.5vw,5.6rem);margin-bottom:26px}
 .mhero p{color:var(--mu);font-size:1.3rem;max-width:48ch;margin-bottom:34px}
@@ -69,61 +99,73 @@ footer{padding:30px 0;opacity:.6;font-size:.85rem}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
 .cta{margin:4vh 0 0;padding:40px 6vw;background:var(--ac);color:#fff;text-align:center}
 .cta a{color:#fff;font-weight:700}
-@media (max-width:800px){.mhero{grid-template-columns:1fr}.mnav span{display:none}}
+@media (max-width:800px){.mhero{grid-template-columns:1fr}.mnav nav a{padding:7px 12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div id="vitrine">
+<header class="top"><div class="topin"><span class="logo">Votre site web</span><nav><a href="#offres">Ce que je propose</a><a href="#tarifs">Tarifs</a><a href="#maquette">Ma maquette</a><a href="#contact">Contact</a></nav></div></header>
 <div class="wrap">
-  <header class="top"><b>Votre site web</b><span><a href="#offres">Ce que je propose</a><a href="#maquette">Ma maquette</a><a href="#contact">Contact</a></span></header>
   <div class="hero">
     <h1>Un site web qui présente votre entreprise comme elle le mérite.</h1>
     <p>Je crée des sites vitrines clairs et rapides pour les entreprises locales. Découvrez une maquette réalisée pour vous, avec le lien que je vous ai envoyé.</p>
-    <a class="btn" href="#maquette">Voir ma maquette</a>
+    <div><a class="btn" href="#maquette">Voir ma maquette</a><a class="btn ghost" href="#tarifs">Voir les tarifs</a></div>
   </div>
   <section id="offres">
     <h2>Ce que je propose</h2>
+    <p class="lead">Un site simple, joli et efficace, pensé pour vos clients.</p>
     <div class="grid">
-      <div><h3>Site vitrine</h3><p>Une présentation de votre activité, de vos services et de vos coordonnées.</p></div>
-      <div><h3>Adapté au mobile</h3><p>Un site qui s'affiche bien sur téléphone, tablette et ordinateur.</p></div>
-      <div><h3>Plusieurs versions</h3><p>Vous comparez plusieurs styles avant de choisir celui qui vous ressemble.</p></div>
+      <div class="vc"><div class="ic"></div><h3>Site vitrine</h3><p>Une présentation de votre activité, de vos services et de vos coordonnées.</p></div>
+      <div class="vc"><div class="ic"></div><h3>Adapté au mobile</h3><p>Un site qui s'affiche bien sur téléphone, tablette et ordinateur.</p></div>
+      <div class="vc"><div class="ic"></div><h3>Plusieurs versions</h3><p>Vous comparez plusieurs styles avant de choisir celui qui vous ressemble.</p></div>
+    </div>
+  </section>
+  <section id="tarifs">
+    <h2>Tarifs</h2>
+    <p class="lead">Un prix clair : un paiement pour la création, puis un abonnement mensuel.</p>
+    <div class="grid">
+      <div class="vc price"><h3>Création du site</h3><div class="amt">300 €<small> une fois</small></div><p class="sub">Paiement unique</p>
+        <ul><li>Site vitrine sur mesure</li><li>Adapté au mobile</li><li>Choix entre plusieurs versions</li></ul></div>
+      <div class="vc price pro"><span class="tag">Ensuite</span><h3>Abonnement</h3><div class="amt">49 €<small> / mois</small></div><p class="sub">Pour un site</p>
+        <ul><li>Mise en ligne et hébergement</li><li>Suivi de votre site</li><li>Petites modifications</li></ul></div>
     </div>
   </section>
   <section id="maquette">
     <h2>Accéder à votre maquette</h2>
-    <p style="margin-bottom:18px">Collez le lien ou le code que je vous ai envoyé.</p>
+    <p class="lead">Collez le lien ou le code que je vous ai envoyé.</p>
     <form id="f"><input id="code" aria-label="Lien ou code de la maquette" placeholder="Collez votre lien ou code ici" required><button class="btn" type="submit">Afficher ma maquette</button></form>
     <p id="err" role="alert"></p>
   </section>
   <section id="contact" class="contact">
     <h2>Contact</h2>
-    <a href="mailto:bapt5255@gmail.com">bapt5255@gmail.com</a>
-    <a href="tel:+33627234841">06 27 23 48 41</a>
+    <div class="grid">
+      <div class="vc"><h3>E-mail</h3><a href="mailto:bapt5255@gmail.com">bapt5255@gmail.com</a></div>
+      <div class="vc"><h3>Téléphone</h3><a href="tel:+33627234841">06 27 23 48 41</a></div>
+    </div>
   </section>
   <footer>Les maquettes sont des démonstrations non contractuelles.</footer>
 </div>
 </div>
 
 <div id="mock" data-v="1">
-  <canvas id="trail" aria-hidden="true"></canvas>
   <div class="bar">
     <span id="who"></span>
     <span role="group" aria-label="Choisir une version">
       <button data-go="1" aria-pressed="true">Version Classique</button>
       <button data-go="2" aria-pressed="false">Version Moderne</button>
-      <button data-go="3" aria-pressed="false">Version Traînée</button>
+      <button data-go="3" aria-pressed="false">Version Élégante</button>
     </span>
     <button id="back">Quitter la maquette</button>
   </div>
   <div class="page">
+  <div class="mnavw"><div class="in mnav"><b id="nm"></b><nav aria-label="Navigation de la maquette"><a href="#mhome" data-sc>Accueil</a><a href="#mserv" data-sc>Services</a><a href="#mreal" data-sc>Réalisations</a><a href="#mcontact" data-sc>Contact</a></nav></div></div>
   <div class="in">
-    <div class="mnav"><b id="nm"></b><span><i>Accueil</i><i>Services</i><i>Réalisations</i><i>Contact</i></span></div>
-    <header class="mhero">
+    <header class="mhero" id="mhome">
       <div>
         <h1>Votre savoir-faire mérite un site à sa hauteur.</h1>
         <p>Un aperçu de ce que vos clients verront : votre activité mise en valeur, vos services expliqués simplement et un moyen rapide de vous joindre.</p>
-        <a class="mbtn" href="#mcontact">Nous contacter</a><a class="mbtn ghost" href="#mserv">Nos services</a>
+        <a class="mbtn" href="#mcontact" data-sc>Nous contacter</a><a class="mbtn ghost" href="#mserv" data-sc>Nos services</a>
       </div>
       <div class="card big"><div class="photo"></div></div>
     </header>
@@ -137,7 +179,7 @@ footer{padding:30px 0;opacity:.6;font-size:.85rem}
         <div class="card"><div class="icon"></div><h3>Après-vente</h3><p>Rassurez vos visiteurs sur votre suivi.</p></div>
       </div>
     </section>
-    <section>
+    <section id="mreal">
       <h2>Nos réalisations</h2>
       <p class="lead">Un espace pour vos photos et vos plus beaux projets.</p>
       <div class="mgrid">
@@ -186,7 +228,8 @@ footer{padding:30px 0;opacity:.6;font-size:.85rem}
   function open(o){
     $("vitrine").style.display="none";$("mock").style.display="block";
     $("who").textContent="Maquette préparée pour "+o.n;$("nm").textContent=o.n;
-    window.scrollTo(0,0);
+    window.scrollTo(0,0);setBH();
+    if(!mockDone){mockDone=true;reveal($("mock"),".mhero > *,#mock h2,#mock .lead,#mock .card,.cta")}
   }
   $("f").onsubmit=function(e){
     e.preventDefault();var r=check($("code").value);
@@ -200,26 +243,20 @@ footer{padding:30px 0;opacity:.6;font-size:.85rem}
     }
   });
 
-  /* traînée du curseur (version 3) */
-  var cv=$("trail"),cx=cv.getContext("2d"),pts=[],run=false,
-      still=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
-  function size(){cv.width=innerWidth;cv.height=innerHeight}
-  addEventListener("resize",size);size();
-  function add(x,y){if($("mock").dataset.v==="3"&&!still){pts.push({x:x,y:y,t:performance.now()});if(!run){run=true;requestAnimationFrame(draw)}}}
-  addEventListener("mousemove",function(e){add(e.clientX,e.clientY)});
-  addEventListener("touchmove",function(e){var t=e.touches[0];if(t)add(t.clientX,t.clientY)},{passive:true});
-  function draw(now){
-    var LIFE=550;cx.clearRect(0,0,cv.width,cv.height);
-    pts=pts.filter(function(p){return now-p.t<LIFE});
-    cx.lineCap="round";
-    for(var i=1;i<pts.length;i++){
-      var a=pts[i-1],b=pts[i],k=1-(now-b.t)/LIFE;
-      cx.strokeStyle=i%2?"rgba(255,95,162,"+k+")":"rgba(94,224,255,"+k+")";
-      cx.lineWidth=2+16*k;cx.shadowColor="rgba(255,95,162,.8)";cx.shadowBlur=18*k;
-      cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();
-    }
-    if(pts.length)requestAnimationFrame(draw);else{run=false;cx.clearRect(0,0,cv.width,cv.height)}
+  function reveal(root,sel){
+    if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){
+      if(e.isIntersecting){var el=e.target;io.unobserve(el);el.classList.add("in");
+        setTimeout(function(){el.classList.remove("rv","in");el.style.removeProperty("--d")},1100)}})},{threshold:.12});
+    root.querySelectorAll(sel).forEach(function(el,i){el.classList.add("rv");el.style.setProperty("--d",(i%4)*90+"ms");io.observe(el)});
   }
+  function setBH(){$("mock").style.setProperty("--bh",document.querySelector("#mock .bar").offsetHeight+"px")}
+  addEventListener("resize",setBH);
+  document.querySelectorAll("[data-sc]").forEach(function(a){
+    a.onclick=function(e){e.preventDefault();var t=document.querySelector(a.getAttribute("href"));if(t)t.scrollIntoView({behavior:"smooth"})}
+  });
+  reveal($("vitrine"),".hero > *,#vitrine section h2,#vitrine .lead,.vc,#f");
+  var mockDone=false;
   var t=new URLSearchParams(location.search).get("t");
   if(t){var r=check(t);if(r.ok)open(r.ok);else{$("code").value=t;$("err").textContent=r.err}}
 })();
