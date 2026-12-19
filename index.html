@@ -29,26 +29,48 @@ input{flex:1 1 260px;padding:13px;font:inherit;border:1px solid #1d1b18;backgrou
 footer{padding:30px 0;opacity:.6;font-size:.85rem}
 
 /* ---- maquette ---- */
-#mock{display:none}
-#mock[data-v="1"]{--bg:#f7f4ee;--tx:#2b2620;--ac:#1f4d3a;--ca:#fff;--hf:Georgia,serif;--r:2px}
-#mock[data-v="2"]{--bg:#fff;--tx:#14213d;--ac:#2563eb;--ca:#f1f5f9;--hf:system-ui,sans-serif;--r:14px}
-#mock[data-v="3"]{--bg:#16110d;--tx:#f5ede0;--ac:#ff6b35;--ca:#241b14;--hf:Impact,'Arial Black',sans-serif;--r:0}
-#mock{background:var(--bg);color:var(--tx);min-height:100vh}
-#mock h1,#mock h2,#mock h3{font-family:var(--hf);line-height:1.1}
-.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 20px;background:#111;color:#fff;font-size:14px}
-.bar button{border:1px solid #888;background:transparent;color:#fff;padding:7px 14px;border-radius:99px;cursor:pointer;font:inherit}
+#mock{display:none;position:relative;isolation:isolate}
+#mock[data-v="1"]{--bg:#f6f1e7;--tx:#26221b;--mu:#6b6355;--ac:#1f4d3a;--ac2:#b8893b;--ca:#fffdf8;--bd:#d9cfbb;--hf:Georgia,'Times New Roman',serif;--bf:Georgia,serif;--r:3px;--sh:0 14px 30px rgba(60,45,20,.16)}
+#mock[data-v="2"]{--bg:#f3f6fc;--tx:#12203f;--mu:#5a6785;--ac:#2563eb;--ac2:#7c3aed;--ca:#fff;--bd:#e1e8f5;--hf:system-ui,-apple-system,'Segoe UI',sans-serif;--bf:system-ui,-apple-system,'Segoe UI',sans-serif;--r:22px;--sh:0 20px 40px rgba(37,99,235,.18)}
+#mock[data-v="3"]{--bg:#0d0b14;--tx:#f3eefc;--mu:#a79fbd;--ac:#ff5fa2;--ac2:#5ee0ff;--ca:rgba(255,255,255,.06);--bd:rgba(255,255,255,.16);--hf:system-ui,-apple-system,'Segoe UI',sans-serif;--bf:system-ui,-apple-system,'Segoe UI',sans-serif;--r:18px;--sh:0 18px 40px rgba(255,95,162,.25)}
+#mock{background:var(--bg);color:var(--tx);min-height:100vh;font-family:var(--bf);font-size:18px;line-height:1.65;transition:background .4s,color .4s}
+#mock h1,#mock h2,#mock h3{font-family:var(--hf);line-height:1.08;font-weight:700;letter-spacing:-.01em}
+#trail{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:none}
+#mock[data-v="3"] #trail{display:block}
+#mock .page{position:relative;z-index:1}
+.bar{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 24px;background:#111;color:#fff;font:14px system-ui,sans-serif}
+.bar button{border:1px solid #888;background:transparent;color:#fff;padding:8px 16px;border-radius:99px;cursor:pointer;font:inherit}
 .bar button[aria-pressed=true]{background:#fff;color:#111}
-.mnav{display:flex;justify-content:space-between;padding:18px 6vw}
-.mnav b{font:700 1.3rem var(--hf)}
-.mhero{padding:9vh 6vw 10vh;max-width:900px}
-.mhero h1{font-size:clamp(2.4rem,7vw,5rem);margin-bottom:18px}
-.mhero p{max-width:55ch;font-size:1.15rem;margin-bottom:28px}
-.mbtn{display:inline-block;background:var(--ac);color:#fff;padding:14px 26px;border-radius:var(--r);text-decoration:none;font-weight:600}
-#mock section{padding:7vh 6vw;border:0}
-#mock .card{background:var(--ca);padding:26px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--tx) 14%,transparent)}
-#mock .grid div{border:0;padding:26px}
-.cta{padding:30px 6vw;background:var(--ac);color:#fff}
+.in{max-width:1200px;margin:0 auto;padding:0 6vw}
+.mnav{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
+.mnav b{font:700 1.6rem var(--hf)}
+.mnav span{color:var(--mu);display:flex;gap:28px}
+.mhero{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center;padding:9vh 0 12vh}
+.mhero h1{font-size:clamp(2.8rem,6.5vw,5.6rem);margin-bottom:26px}
+.mhero p{color:var(--mu);font-size:1.3rem;max-width:48ch;margin-bottom:34px}
+.mbtn{display:inline-block;background:var(--ac);color:#fff;padding:17px 34px;border-radius:var(--r);text-decoration:none;font-weight:600;transition:transform .25s,box-shadow .25s}
+.mbtn:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.mbtn.ghost{background:transparent;color:var(--tx);border:1.5px solid var(--bd);margin-left:12px}
+#mock section{padding:9vh 0}
+#mock h2{font-size:clamp(2.2rem,4.5vw,3.6rem);margin-bottom:14px}
+.lead{color:var(--mu);font-size:1.2rem;max-width:56ch;margin-bottom:46px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px}
+.card{background:var(--ca);border:1.5px solid var(--bd);border-radius:var(--r);padding:34px;transition:transform .28s ease,box-shadow .28s ease;backdrop-filter:blur(6px)}
+.card:hover{transform:translateY(-9px);box-shadow:var(--sh)}
+.card h3{font-size:1.5rem;margin-bottom:10px}
+.card p{color:var(--mu)}
+.icon{width:54px;height:54px;border-radius:var(--r);background:linear-gradient(135deg,var(--ac),var(--ac2));margin-bottom:22px}
+.photo{height:230px;border-radius:var(--r);margin-bottom:20px;background:linear-gradient(135deg,var(--ac),var(--ac2))}
+.card.g2 .photo{background:linear-gradient(200deg,var(--ac2),var(--ac))}
+.card.g3 .photo{background:linear-gradient(60deg,var(--ac),var(--bg) 140%)}
+.card.big{padding:0;overflow:hidden}
+.card.big .photo{height:100%;min-height:380px;margin:0;border-radius:0}
+.quote{font:italic 1.3rem var(--hf);margin-bottom:16px;color:var(--tx)!important}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.cta{margin:4vh 0 0;padding:40px 6vw;background:var(--ac);color:#fff;text-align:center}
 .cta a{color:#fff;font-weight:700}
+@media (max-width:800px){.mhero{grid-template-columns:1fr}.mnav span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -84,39 +106,69 @@ footer{padding:30px 0;opacity:.6;font-size:.85rem}
 </div>
 
 <div id="mock" data-v="1">
+  <canvas id="trail" aria-hidden="true"></canvas>
   <div class="bar">
     <span id="who"></span>
     <span role="group" aria-label="Choisir une version">
       <button data-go="1" aria-pressed="true">Version Classique</button>
       <button data-go="2" aria-pressed="false">Version Moderne</button>
-      <button data-go="3" aria-pressed="false">Version Audacieuse</button>
+      <button data-go="3" aria-pressed="false">Version Traînée</button>
     </span>
     <button id="back">Quitter la maquette</button>
   </div>
-  <div class="mnav"><b id="nm"></b><span>Accueil &nbsp; Services &nbsp; Contact</span></div>
-  <header class="mhero">
-    <h1>Votre savoir-faire mérite un site à sa hauteur.</h1>
-    <p>Voici un aperçu de ce que vos clients verront : votre activité, vos services et un moyen simple de vous joindre.</p>
-    <a class="mbtn" href="#mcontact">Nous contacter</a>
-  </header>
-  <section>
-    <h2 style="margin-bottom:24px;font-size:2.4rem">Nos services</h2>
-    <div class="grid">
-      <div class="card"><h3>Service principal</h3><p>Décrivez votre activité phare en deux phrases.</p></div>
-      <div class="card"><h3>Sur mesure</h3><p>Présentez vos prestations personnalisées.</p></div>
-      <div class="card"><h3>Après-vente</h3><p>Rassurez vos visiteurs sur votre suivi.</p></div>
-    </div>
-  </section>
-  <section id="mcontact">
-    <h2 style="margin-bottom:24px;font-size:2.4rem">Contact</h2>
-    <div class="card"><h3>Vos coordonnées</h3><p>contact@votre-entreprise.fr<br>00 00 00 00 00</p></div>
-  </section>
+  <div class="page">
+  <div class="in">
+    <div class="mnav"><b id="nm"></b><span><i>Accueil</i><i>Services</i><i>Réalisations</i><i>Contact</i></span></div>
+    <header class="mhero">
+      <div>
+        <h1>Votre savoir-faire mérite un site à sa hauteur.</h1>
+        <p>Un aperçu de ce que vos clients verront : votre activité mise en valeur, vos services expliqués simplement et un moyen rapide de vous joindre.</p>
+        <a class="mbtn" href="#mcontact">Nous contacter</a><a class="mbtn ghost" href="#mserv">Nos services</a>
+      </div>
+      <div class="card big"><div class="photo"></div></div>
+    </header>
+    <section id="mserv">
+      <h2>Nos services</h2>
+      <p class="lead">Présentez en quelques lignes ce que vous faites de mieux et pourquoi vos clients vous choisissent.</p>
+      <div class="mgrid">
+        <div class="card"><div class="icon"></div><h3>Service principal</h3><p>Décrivez votre activité phare en deux phrases claires.</p></div>
+        <div class="card"><div class="icon"></div><h3>Sur mesure</h3><p>Mettez en avant vos prestations personnalisées.</p></div>
+        <div class="card"><div class="icon"></div><h3>Conseil</h3><p>Montrez comment vous accompagnez chaque projet.</p></div>
+        <div class="card"><div class="icon"></div><h3>Après-vente</h3><p>Rassurez vos visiteurs sur votre suivi.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>Nos réalisations</h2>
+      <p class="lead">Un espace pour vos photos et vos plus beaux projets.</p>
+      <div class="mgrid">
+        <div class="card g1"><div class="photo"></div><h3>Projet un</h3><p>Courte description du projet.</p></div>
+        <div class="card g2"><div class="photo"></div><h3>Projet deux</h3><p>Courte description du projet.</p></div>
+        <div class="card g3"><div class="photo"></div><h3>Projet trois</h3><p>Courte description du projet.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>Ils nous font confiance</h2>
+      <div class="two" style="margin-top:36px">
+        <div class="card"><p class="quote">« Un travail soigné et une vraie écoute. »</p><p>Nom du client, ville</p></div>
+        <div class="card"><p class="quote">« Rapide, clair et professionnel. »</p><p>Nom du client, ville</p></div>
+      </div>
+    </section>
+    <section id="mcontact">
+      <h2>Contact</h2>
+      <p class="lead">Dites à vos visiteurs comment vous joindre.</p>
+      <div class="two">
+        <div class="card"><h3>Écrivez-nous</h3><p>contact@votre-entreprise.fr</p></div>
+        <div class="card"><h3>Appelez-nous</h3><p>00 00 00 00 00</p></div>
+      </div>
+    </section>
+  </div>
   <div class="cta">Cette maquette vous plaît ? Contactez-moi : <a href="mailto:bapt5255@gmail.com">bapt5255@gmail.com</a> ou <a href="tel:+33627234841">06 27 23 48 41</a></div>
+  </div>
 </div>
 
 <script>
 (function(){
-  var SECRET="V7!mQ4#rT9@kL2$x"; // identique à generateur.html
+  var SECRET="change-moi-123"; // identique à generateur.html
   function h(s){var x=2166136261;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}return (x>>>0).toString(36)}
   var $=function(i){return document.getElementById(i)};
   function check(raw){
@@ -147,6 +199,27 @@ footer{padding:30px 0;opacity:.6;font-size:.85rem}
       document.querySelectorAll("[data-go]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
     }
   });
+
+  /* traînée du curseur (version 3) */
+  var cv=$("trail"),cx=cv.getContext("2d"),pts=[],run=false,
+      still=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function size(){cv.width=innerWidth;cv.height=innerHeight}
+  addEventListener("resize",size);size();
+  function add(x,y){if($("mock").dataset.v==="3"&&!still){pts.push({x:x,y:y,t:performance.now()});if(!run){run=true;requestAnimationFrame(draw)}}}
+  addEventListener("mousemove",function(e){add(e.clientX,e.clientY)});
+  addEventListener("touchmove",function(e){var t=e.touches[0];if(t)add(t.clientX,t.clientY)},{passive:true});
+  function draw(now){
+    var LIFE=550;cx.clearRect(0,0,cv.width,cv.height);
+    pts=pts.filter(function(p){return now-p.t<LIFE});
+    cx.lineCap="round";
+    for(var i=1;i<pts.length;i++){
+      var a=pts[i-1],b=pts[i],k=1-(now-b.t)/LIFE;
+      cx.strokeStyle=i%2?"rgba(255,95,162,"+k+")":"rgba(94,224,255,"+k+")";
+      cx.lineWidth=2+16*k;cx.shadowColor="rgba(255,95,162,.8)";cx.shadowBlur=18*k;
+      cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();
+    }
+    if(pts.length)requestAnimationFrame(draw);else{run=false;cx.clearRect(0,0,cv.width,cv.height)}
+  }
   var t=new URLSearchParams(location.search).get("t");
   if(t){var r=check(t);if(r.ok)open(r.ok);else{$("code").value=t;$("err").textContent=r.err}}
 })();
