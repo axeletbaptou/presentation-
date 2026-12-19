@@ -3,104 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Maquette de votre futur site</title>
+<title>Création de sites web pour entreprises</title>
 <style>
 *{box-sizing:border-box;margin:0}
-body{font-family:Georgia,serif;background:var(--bg);color:var(--tx);transition:background .3s,color .3s;line-height:1.6}
-[data-v="1"]{--bg:#f7f4ee;--tx:#2b2620;--ac:#1f4d3a;--ca:#fff;--hf:Georgia,serif;--bf:Georgia,serif;--r:2px}
-[data-v="2"]{--bg:#ffffff;--tx:#14213d;--ac:#2563eb;--ca:#f1f5f9;--hf:system-ui,sans-serif;--bf:system-ui,sans-serif;--r:14px}
-[data-v="3"]{--bg:#16110d;--tx:#f5ede0;--ac:#ff6b35;--ca:#241b14;--hf:Impact,'Arial Black',sans-serif;--bf:system-ui,sans-serif;--r:0}
-body{font-family:var(--bf)}
-h1,h2,h3{font-family:var(--hf);line-height:1.1}
-.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 20px;background:#111;color:#fff;font:14px system-ui,sans-serif}
+body{font-family:system-ui,sans-serif;background:#faf8f5;color:#1d1b18;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid #e07a00;outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 6vw}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+header.top b{font-size:1.2rem}
+header.top a{margin-left:20px;text-decoration:none}
+.hero{padding:10vh 0 8vh}
+.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.05;margin-bottom:20px;max-width:16ch}
+.hero p{max-width:52ch;font-size:1.15rem;margin-bottom:28px}
+.btn{display:inline-block;background:#1d1b18;color:#fff;padding:14px 26px;text-decoration:none;font-weight:600;border:0;font:inherit;cursor:pointer}
+section{padding:7vh 0;border-top:1px solid #ddd5c8}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
+.grid h3{margin-bottom:6px}
+.grid div{border-left:3px solid #e07a00;padding-left:16px}
+.contact a{font-size:1.4rem;font-weight:700;display:block;margin-bottom:8px;text-decoration:none}
+form{display:flex;gap:10px;flex-wrap:wrap;max-width:640px}
+input{flex:1 1 260px;padding:13px;font:inherit;border:1px solid #1d1b18;background:#fff}
+#err{margin-top:12px;color:#b00020;min-height:1.5em}
+footer{padding:30px 0;opacity:.6;font-size:.85rem}
+
+/* ---- maquette ---- */
+#mock{display:none}
+#mock[data-v="1"]{--bg:#f7f4ee;--tx:#2b2620;--ac:#1f4d3a;--ca:#fff;--hf:Georgia,serif;--r:2px}
+#mock[data-v="2"]{--bg:#fff;--tx:#14213d;--ac:#2563eb;--ca:#f1f5f9;--hf:system-ui,sans-serif;--r:14px}
+#mock[data-v="3"]{--bg:#16110d;--tx:#f5ede0;--ac:#ff6b35;--ca:#241b14;--hf:Impact,'Arial Black',sans-serif;--r:0}
+#mock{background:var(--bg);color:var(--tx);min-height:100vh}
+#mock h1,#mock h2,#mock h3{font-family:var(--hf);line-height:1.1}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 20px;background:#111;color:#fff;font-size:14px}
 .bar button{border:1px solid #888;background:transparent;color:#fff;padding:7px 14px;border-radius:99px;cursor:pointer;font:inherit}
 .bar button[aria-pressed=true]{background:#fff;color:#111}
-.bar button:focus-visible,a:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw}
-nav b{font:700 1.3rem var(--hf)}
-nav a{margin-left:20px;color:inherit;text-decoration:none}
-.hero{padding:9vh 6vw 10vh;max-width:900px}
-.hero h1{font-size:clamp(2.4rem,7vw,5rem);margin-bottom:18px}
-.hero p{max-width:55ch;font-size:1.15rem;margin-bottom:28px}
-.btn{display:inline-block;background:var(--ac);color:#fff;padding:14px 26px;border-radius:var(--r);text-decoration:none;font-weight:600}
-section{padding:7vh 6vw}
-section h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{background:var(--ca);padding:26px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--tx) 14%,transparent)}
-.card h3{margin-bottom:8px;font-size:1.3rem}
-.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.contact a{color:var(--ac);font-weight:700;font-size:1.25rem;text-decoration:none;word-break:break-all}
-footer{padding:30px 6vw;opacity:.6;font-size:.85rem}
-#lock{max-width:520px;margin:18vh auto;padding:0 24px;font-family:system-ui,sans-serif}
-#lock h1{margin-bottom:12px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.mnav{display:flex;justify-content:space-between;padding:18px 6vw}
+.mnav b{font:700 1.3rem var(--hf)}
+.mhero{padding:9vh 6vw 10vh;max-width:900px}
+.mhero h1{font-size:clamp(2.4rem,7vw,5rem);margin-bottom:18px}
+.mhero p{max-width:55ch;font-size:1.15rem;margin-bottom:28px}
+.mbtn{display:inline-block;background:var(--ac);color:#fff;padding:14px 26px;border-radius:var(--r);text-decoration:none;font-weight:600}
+#mock section{padding:7vh 6vw;border:0}
+#mock .card{background:var(--ca);padding:26px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--tx) 14%,transparent)}
+#mock .grid div{border:0;padding:26px}
+.cta{padding:30px 6vw;background:var(--ac);color:#fff}
+.cta a{color:#fff;font-weight:700}
 </style>
 </head>
-<body data-v="1">
-<div id="lock" hidden></div>
-
-<template id="site">
-<div class="bar">
-  <span id="who"></span>
-  <span role="group" aria-label="Choisir une version">
-    <button data-go="1" aria-pressed="true">Version Classique</button>
-    <button data-go="2" aria-pressed="false">Version Moderne</button>
-    <button data-go="3" aria-pressed="false">Version Audacieuse</button>
-  </span>
+<body>
+<div id="vitrine">
+<div class="wrap">
+  <header class="top"><b>Votre site web</b><span><a href="#offres">Ce que je propose</a><a href="#maquette">Ma maquette</a><a href="#contact">Contact</a></span></header>
+  <div class="hero">
+    <h1>Un site web qui présente votre entreprise comme elle le mérite.</h1>
+    <p>Je crée des sites vitrines clairs et rapides pour les entreprises locales. Découvrez une maquette réalisée pour vous, avec le lien que je vous ai envoyé.</p>
+    <a class="btn" href="#maquette">Voir ma maquette</a>
+  </div>
+  <section id="offres">
+    <h2>Ce que je propose</h2>
+    <div class="grid">
+      <div><h3>Site vitrine</h3><p>Une présentation de votre activité, de vos services et de vos coordonnées.</p></div>
+      <div><h3>Adapté au mobile</h3><p>Un site qui s'affiche bien sur téléphone, tablette et ordinateur.</p></div>
+      <div><h3>Plusieurs versions</h3><p>Vous comparez plusieurs styles avant de choisir celui qui vous ressemble.</p></div>
+    </div>
+  </section>
+  <section id="maquette">
+    <h2>Accéder à votre maquette</h2>
+    <p style="margin-bottom:18px">Collez le lien ou le code que je vous ai envoyé.</p>
+    <form id="f"><input id="code" aria-label="Lien ou code de la maquette" placeholder="Collez votre lien ou code ici" required><button class="btn" type="submit">Afficher ma maquette</button></form>
+    <p id="err" role="alert"></p>
+  </section>
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <a href="mailto:bapt5255@gmail.com">bapt5255@gmail.com</a>
+    <a href="tel:+33627234841">06 27 23 48 41</a>
+  </section>
+  <footer>Les maquettes sont des démonstrations non contractuelles.</footer>
 </div>
-<nav><b>Votre entreprise</b><span><a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#contact">Contact</a></span></nav>
-<header class="hero" id="accueil">
-  <h1>Votre savoir-faire mérite un site à sa hauteur.</h1>
-  <p>Voici un aperçu de ce que vos clients verront : une présentation claire de votre activité, vos services et un moyen simple de vous joindre.</p>
-  <a class="btn" href="#contact">Nous contacter</a>
-</header>
-<section id="services">
-  <h2>Nos services</h2>
-  <div class="grid">
-    <div class="card"><h3>Service principal</h3><p>Décrivez ici votre activité phare en deux phrases, avec ce qui vous distingue.</p></div>
-    <div class="card"><h3>Sur mesure</h3><p>Présentez vos prestations personnalisées et la façon dont vous accompagnez vos clients.</p></div>
-    <div class="card"><h3>Après-vente</h3><p>Rassurez vos visiteurs sur le suivi et la qualité de votre service.</p></div>
+</div>
+
+<div id="mock" data-v="1">
+  <div class="bar">
+    <span id="who"></span>
+    <span role="group" aria-label="Choisir une version">
+      <button data-go="1" aria-pressed="true">Version Classique</button>
+      <button data-go="2" aria-pressed="false">Version Moderne</button>
+      <button data-go="3" aria-pressed="false">Version Audacieuse</button>
+    </span>
+    <button id="back">Quitter la maquette</button>
   </div>
-</section>
-<section id="contact">
-  <h2>Contact</h2>
-  <div class="contact">
-    <div class="card"><h3>E-mail</h3><a href="mailto:bapt5255@gmail.com">bapt5255@gmail.com</a></div>
-    <div class="card"><h3>Téléphone</h3><a href="tel:+33600000000">06 27 23 48 41</a></div>
-  </div>
-</section>
-<footer>Maquette de démonstration, non contractuelle.</footer>
-</template>
+  <div class="mnav"><b id="nm"></b><span>Accueil &nbsp; Services &nbsp; Contact</span></div>
+  <header class="mhero">
+    <h1>Votre savoir-faire mérite un site à sa hauteur.</h1>
+    <p>Voici un aperçu de ce que vos clients verront : votre activité, vos services et un moyen simple de vous joindre.</p>
+    <a class="mbtn" href="#mcontact">Nous contacter</a>
+  </header>
+  <section>
+    <h2 style="margin-bottom:24px;font-size:2.4rem">Nos services</h2>
+    <div class="grid">
+      <div class="card"><h3>Service principal</h3><p>Décrivez votre activité phare en deux phrases.</p></div>
+      <div class="card"><h3>Sur mesure</h3><p>Présentez vos prestations personnalisées.</p></div>
+      <div class="card"><h3>Après-vente</h3><p>Rassurez vos visiteurs sur votre suivi.</p></div>
+    </div>
+  </section>
+  <section id="mcontact">
+    <h2 style="margin-bottom:24px;font-size:2.4rem">Contact</h2>
+    <div class="card"><h3>Vos coordonnées</h3><p>contact@votre-entreprise.fr<br>00 00 00 00 00</p></div>
+  </section>
+  <div class="cta">Cette maquette vous plaît ? Contactez-moi : <a href="mailto:bapt5255@gmail.com">bapt5255@gmail.com</a> ou <a href="tel:+33627234841">06 27 23 48 41</a></div>
+</div>
 
 <script>
 (function(){
-  var SECRET="change-moi-123"; // doit être identique dans generateur.html
+  var SECRET="V7!mQ4#rT9@kL2$x"; // identique à generateur.html
   function h(s){var x=2166136261;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}return (x>>>0).toString(36)}
-  function lock(t,m){var l=document.getElementById("lock");l.hidden=false;l.innerHTML="<h1></h1><p></p>";l.children[0].textContent=t;l.children[1].textContent=m}
-  function check(){
-    var tok=new URLSearchParams(location.search).get("t");
-    if(!tok) return {e:"Accès privé",m:"Ce site se consulte uniquement avec le lien personnel qui vous a été envoyé."};
+  var $=function(i){return document.getElementById(i)};
+  function check(raw){
+    var tok=raw.trim();
+    var m=tok.match(/[?&]t=([^&\s]+)/); if(m) tok=m[1];
     var p=tok.split(".");
     try{
       var data=decodeURIComponent(escape(atob(p[0].replace(/-/g,"+").replace(/_/g,"/"))));
       if(h(data+SECRET)!==p[1]) throw 0;
       var o=JSON.parse(data);
-      if(Date.now()>o.e) return {e:"Lien expiré",m:"Ce lien n'est plus valide. Contactez bapt5255@gmail.com pour en recevoir un nouveau."};
+      if(Date.now()>o.e) return {err:"Ce lien a expiré. Contactez-moi pour en recevoir un nouveau."};
       return {ok:o};
-    }catch(x){return {e:"Lien invalide",m:"Ce lien n'est pas reconnu. Vérifiez que vous l'avez copié en entier."}}
+    }catch(x){return {err:"Lien ou code non reconnu. Vérifiez qu'il est copié en entier."}}
   }
-  var r=check();
-  if(!r.ok){lock(r.e,r.m);return}
-  document.body.appendChild(document.getElementById("site").content.cloneNode(true));
-  document.getElementById("who").textContent="Maquette préparée pour "+r.ok.n;
+  function open(o){
+    $("vitrine").style.display="none";$("mock").style.display="block";
+    $("who").textContent="Maquette préparée pour "+o.n;$("nm").textContent=o.n;
+    window.scrollTo(0,0);
+  }
+  $("f").onsubmit=function(e){
+    e.preventDefault();var r=check($("code").value);
+    if(r.ok){$("err").textContent="";open(r.ok)}else $("err").textContent=r.err;
+  };
+  $("back").onclick=function(){$("mock").style.display="none";$("vitrine").style.display="block";$("code").value="";history.replaceState(null,"",location.pathname)};
   document.querySelectorAll("[data-go]").forEach(function(b){
     b.onclick=function(){
-      document.body.dataset.v=b.dataset.go;
+      $("mock").dataset.v=b.dataset.go;
       document.querySelectorAll("[data-go]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
     }
   });
-  document.addEventListener("contextmenu",function(e){e.preventDefault()});
+  var t=new URLSearchParams(location.search).get("t");
+  if(t){var r=check(t);if(r.ok)open(r.ok);else{$("code").value=t;$("err").textContent=r.err}}
 })();
 </script>
 </body>
