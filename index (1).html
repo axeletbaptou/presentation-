@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Création de sites web pour entreprises</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f3f6fc;color:#12203f;line-height:1.65;font-size:18px}
+a{color:inherit}
+:focus-visible{outline:3px solid #7c3aed;outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 6vw}
+header.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(243,246,252,.85);border-bottom:1px solid #e1e8f5}
+.topin{display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;flex-wrap:wrap;gap:8px;max-width:1160px;margin:0 auto}
+.logo{font-weight:800;font-size:1.3rem}
+.gt{background:linear-gradient(90deg,#2563eb,#7c3aed,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.top nav{display:flex;align-items:center;gap:6px 22px}
+header.top nav a{white-space:nowrap;text-decoration:none;color:#5a6785;font-size:.95rem}
+header.top nav a:hover{color:#2563eb}
+header.top nav a.nb{background:#12203f;color:#fff;padding:9px 18px;border-radius:99px}
+.heroW{position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0;}
+.b1{width:560px;height:560px;right:-120px;top:-80px;background:radial-gradient(circle,rgba(124,58,237,.3),transparent 68%)}
+.b2{width:480px;height:480px;left:-140px;bottom:-120px;background:radial-gradient(circle,rgba(37,99,235,.25),transparent 68%)}
+.b3{width:300px;height:300px;right:30%;bottom:-60px;background:radial-gradient(circle,rgba(236,72,153,.22),transparent 68%)}
+.hero{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding:11vh 0 10vh}
+.hero h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.04;letter-spacing:-.025em;margin-bottom:24px}
+.hero p{font-size:1.25rem;color:#5a6785;max-width:48ch;margin-bottom:32px}
+.btn{position:relative;overflow:hidden;display:inline-block;background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;padding:16px 32px;border-radius:99px;text-decoration:none;font:inherit;font-weight:600;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(37,99,235,.35)}
+.btn:hover::after{left:130%}
+.btn.ghost{background:#fff;color:#12203f;border:1.5px solid #e1e8f5;margin-left:10px}
+.win{position:relative;background:#fff;border:1.5px solid #e1e8f5;border-radius:22px;box-shadow:0 30px 60px rgba(37,99,235,.2);padding:16px;}
+.dots{display:flex;gap:6px;margin-bottom:14px}.dots i{width:11px;height:11px;border-radius:50%;background:#e1e8f5}
+.wh{height:130px;border-radius:14px;background:linear-gradient(135deg,#2563eb,#7c3aed 60%,#ec4899);margin-bottom:12px}
+.wr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.wr i{height:62px;border-radius:12px;background:#eef2fb}
+.chip{position:absolute;background:#fff;border:1.5px solid #e1e8f5;border-radius:99px;padding:8px 16px;font-size:.85rem;font-weight:600;box-shadow:0 12px 24px rgba(18,32,63,.12)}
+.c1{left:-26px;top:38%}.c2{right:-18px;bottom:-16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;border-radius:26px;text-align:center;padding:30px 10px;margin-bottom:4vh}
+.stats b{display:block;font-size:2.3rem;line-height:1.1}.stats span{opacity:.85;font-size:.95rem}
+#vitrine section{padding:9vh 0;scroll-margin-top:70px}
+#vitrine h2{font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.015em;line-height:1.1;margin-bottom:14px}
+.lead{color:#5a6785;max-width:56ch;margin-bottom:42px;font-size:1.15rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px}
+.vc{position:relative;overflow:hidden;background:#fff;border:1.5px solid #e1e8f5;border-radius:22px;padding:32px;transition:transform .28s,box-shadow .28s}
+.vc::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(124,58,237,.16),transparent 60%)}
+.vc:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(37,99,235,.18)}
+.vc:hover::before{opacity:1}
+.vc h3{font-size:1.35rem;margin-bottom:8px}.vc p{color:#5a6785}
+.ic{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#2563eb,#7c3aed);margin-bottom:20px;display:grid;place-items:center;color:#fff;font-size:1.4rem;font-weight:700}
+.price .amt{font-size:3.4rem;font-weight:800;letter-spacing:-.03em;line-height:1;margin:14px 0 4px}
+.price .amt small{font-size:1.1rem;font-weight:600;opacity:.7;letter-spacing:0}
+.price .sub{opacity:.75;margin-bottom:20px}
+.price ul{list-style:none;padding:0}
+.price li{padding:9px 0 9px 28px;position:relative;border-top:1px solid rgba(127,127,160,.22)}
+.price li::before{content:"✓";position:absolute;left:0;font-weight:700;color:#2563eb}
+.price.pro{background:linear-gradient(145deg,#2563eb,#7c3aed 60%,#ec4899);color:#fff;border-color:transparent}
+.price.pro li::before{color:#fff}.price.pro p{color:#f0ecff}
+.price.pro::before{background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 60%)}
+.tag{display:inline-block;font-size:.8rem;background:rgba(255,255,255,.24);padding:4px 12px;border-radius:99px;margin-bottom:6px}
+.step{font-size:1.2rem;font-weight:800;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#2563eb,#ec4899);margin-bottom:18px}
+.codeBox{background:#fff;border:1.5px solid #e1e8f5;border-radius:28px;padding:44px;box-shadow:0 24px 50px rgba(37,99,235,.12)}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 260px;padding:16px 22px;font:inherit;border:1.5px solid #cfd9ee;border-radius:99px;background:#f8faff;letter-spacing:.04em;text-transform:uppercase}
+#err{margin-top:12px;color:#b00020;min-height:1.5em}
+.contact a{font-size:1.5rem;font-weight:700;text-decoration:none;color:#2563eb;word-break:break-all}
+footer{padding:36px 0;color:#5a6785;font-size:.85rem}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.win{display:none}}
+@media (max-width:640px){.topin{flex-direction:column;align-items:flex-start;padding:10px 6vw}header.top nav{gap:6px 14px;font-size:.9rem}header.top nav a:first-child{display:none}header.top nav a.nb{padding:7px 14px}.btn.ghost{margin:12px 0 0}.codeBox{padding:26px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- maquette (sans animation, pour rester rapide) ---- */
+#mock{display:none;background-color:var(--bg);background-image:var(--bgi,none);color:var(--tx);min-height:100vh;font-family:var(--bf);font-size:18px;line-height:1.65}
+#mock[data-v="1"]{--bg:#f6f1e7;--tx:#26221b;--mu:#6b6355;--ac:#1f4d3a;--ac2:#b8893b;--ca:#fffdf8;--bd:#d9cfbb;--hf:Georgia,'Times New Roman',serif;--bf:Georgia,serif;--r:3px;--sh:0 14px 30px rgba(60,45,20,.16)}
+#mock[data-v="2"]{--bg:#f3f6fc;--tx:#12203f;--mu:#5a6785;--ac:#2563eb;--ac2:#7c3aed;--ca:#fff;--bd:#e1e8f5;--hf:system-ui,sans-serif;--bf:system-ui,sans-serif;--r:22px;--sh:0 20px 40px rgba(37,99,235,.18);--bgi:radial-gradient(40% 30% at 90% 4%,#7c3aed26,transparent),radial-gradient(40% 30% at 0 45%,#2563eb22,transparent)}
+#mock[data-v="3"]{--bg:#121417;--tx:#f1ece2;--mu:#a9a294;--ac:#c9a24a;--ac2:#8a6a2a;--ca:#1b1e22;--bd:#2d3138;--hf:Georgia,serif;--bf:system-ui,sans-serif;--r:10px;--sh:0 18px 36px rgba(0,0,0,.55);--bgi:radial-gradient(50% 30% at 80% 0,#c9a24a26,transparent)}
+#mock[data-v="4"]{--bg:#1a1033;--tx:#fff;--mu:#d3cbf0;--ac:#7c3aed;--ac2:#06b6d4;--ca:rgba(255,255,255,.1);--bd:rgba(255,255,255,.26);--hf:system-ui,sans-serif;--bf:system-ui,sans-serif;--r:28px;--sh:0 20px 44px rgba(6,182,212,.28);--bgi:radial-gradient(55% 40% at 12% 6%,#7c3aed99,transparent),radial-gradient(45% 35% at 92% 22%,#06b6d488,transparent),radial-gradient(60% 45% at 50% 62%,#ec489966,transparent),radial-gradient(55% 40% at 8% 96%,#7c3aed88,transparent)}
+#mock[data-v="5"]{--bg:#fff;--tx:#0a0a0a;--mu:#555;--ac:#0a0a0a;--ac2:#ff4d00;--ca:#fff;--bd:#0a0a0a;--hf:'Helvetica Neue',Arial,sans-serif;--bf:'Helvetica Neue',Arial,sans-serif;--r:0;--sh:9px 9px 0 #0a0a0a}
+#mock[data-v="3"] .mbtn,#mock[data-v="3"] .cta,#mock[data-v="3"] .cta a{color:#15130e}
+#mock[data-v="3"] .mbtn.ghost{color:var(--tx);background:transparent;border-color:var(--ac)}
+#mock[data-v="5"] h1{text-transform:uppercase;letter-spacing:-.04em}
+#mock[data-v="5"] .card{border-width:2px}
+#mock[data-v="5"] .mnavw{border-bottom:2px solid #0a0a0a}
+#mock[data-v="4"] .card,#mock[data-v="4"] .mnavw{backdrop-filter:blur(10px)}
+#mock h1,#mock h2,#mock h3{font-family:var(--hf);line-height:1.08;font-weight:700;letter-spacing:-.01em}
+.bar{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 24px;background:#111;color:#fff;font:14px system-ui,sans-serif}
+.bar button{border:1px solid #888;background:transparent;color:#fff;padding:8px 16px;border-radius:99px;cursor:pointer;font:inherit;margin-left:4px}
+.bar button[aria-pressed=true]{background:#fff;color:#111}
+.in{max-width:1200px;margin:0 auto;padding:0 6vw}
+.mnavw{position:sticky;top:var(--bh,58px);z-index:15;background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid var(--bd)}
+.mnav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:12px;padding-bottom:12px}
+.mnav b{font:700 1.5rem var(--hf)}.mnav nav{display:flex;gap:6px;flex-wrap:wrap}
+.mnav nav a{padding:9px 18px;border-radius:99px;text-decoration:none;color:var(--mu);font-size:.95rem;border:1.5px solid transparent}
+.mnav nav a:hover{background:var(--ca);color:var(--tx);border-color:var(--bd)}
+#mhome,#mserv,#mreal,#mcontact{scroll-margin-top:calc(var(--bh,58px) + 80px)}
+.mhero{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center;padding:9vh 0 12vh}
+.mhero h1{font-size:clamp(2.8rem,6.5vw,5.6rem);margin-bottom:26px}
+.mhero p{color:var(--mu);font-size:1.3rem;max-width:48ch;margin-bottom:34px}
+.mbtn{display:inline-block;background:var(--ac);color:#fff;padding:17px 34px;border-radius:var(--r);text-decoration:none;font-weight:600}
+.mbtn:hover{box-shadow:var(--sh)}
+.mbtn.ghost{background:transparent;color:var(--tx);border:1.5px solid var(--bd);margin-left:12px}
+#mock section{padding:9vh 0}
+#mock h2{font-size:clamp(2.2rem,4.5vw,3.6rem);margin-bottom:14px}
+.mlead{color:var(--mu);font-size:1.2rem;max-width:56ch;margin-bottom:46px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px}
+.card{background:var(--ca);border:1.5px solid var(--bd);border-radius:var(--r);padding:34px}
+.card:hover{transform:translateY(-9px);box-shadow:var(--sh)}
+.card h3{font-size:1.5rem;margin-bottom:10px}.card p{color:var(--mu)}
+.icon{width:54px;height:54px;border-radius:var(--r);background:linear-gradient(135deg,var(--ac),var(--ac2));margin-bottom:22px}
+.photo{position:relative;overflow:hidden;height:230px;border-radius:var(--r);margin-bottom:20px;background:linear-gradient(135deg,var(--ac),var(--ac2))}
+.photo::after{content:"";position:absolute;width:55%;aspect-ratio:1;right:-12%;top:-18%;border-radius:50%;background:rgba(255,255,255,.22)}
+.g2 .photo{background:linear-gradient(200deg,var(--ac2),var(--ac))}
+.g3 .photo{background:linear-gradient(60deg,var(--ac),var(--ac2) 130%)}
+.card.big{padding:0;overflow:hidden}.card.big .photo{height:100%;min-height:400px;margin:0;border-radius:0}
+.quote{font:italic 1.3rem var(--hf);margin-bottom:16px;color:var(--tx)!important}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.cta{padding:40px 6vw;background:var(--ac);color:#fff;text-align:center}.cta a{color:#fff;font-weight:700}
+@media (max-width:800px){.mhero{grid-template-columns:1fr}.mnav nav a{padding:7px 12px}}
+</style>
+</head>
+<body>
+<div id="vitrine">
+<header class="top"><div class="topin"><span class="logo gt">Votre site web</span><nav><a href="#offres">Ce que je propose</a><a href="#tarifs">Tarifs</a><a href="#contact">Contact</a><a class="nb" href="#maquette">Ma maquette</a></nav></div></header>
+<div class="heroW"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+<div class="wrap"><div class="hero">
+  <div>
+    <h1>Un site web qui présente <span class="gt">votre entreprise</span> comme elle le mérite.</h1>
+    <p>Je crée des sites vitrines clairs, modernes et rapides pour les entreprises locales. Entrez votre code personnel pour découvrir une maquette réalisée pour vous.</p>
+    <a class="btn" href="#maquette">Voir ma maquette</a><a class="btn ghost" href="#tarifs">Voir les tarifs</a>
+  </div>
+  <div class="win" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="wh"></div><div class="wr"><i></i><i></i><i></i></div><span class="chip c1">✓ Adapté au mobile</span><span class="chip c2">5 styles à comparer</span></div>
+</div></div></div>
+<div class="wrap">
+  <div class="stats"><div><b>5</b><span>styles à comparer</span></div><div><b>300 €</b><span>création, une fois</span></div><div><b>49 €</b><span>par mois</span></div></div>
+  <section id="offres">
+    <h2>Ce que je <span class="gt">propose</span></h2>
+    <p class="lead">Un site simple, joli et efficace, pensé pour vos clients.</p>
+    <div class="grid">
+      <div class="vc"><div class="ic">★</div><h3>Site vitrine</h3><p>Une présentation de votre activité, de vos services et de vos coordonnées.</p></div>
+      <div class="vc"><div class="ic">▭</div><h3>Adapté au mobile</h3><p>Un site qui s'affiche bien sur téléphone, tablette et ordinateur.</p></div>
+      <div class="vc"><div class="ic">❖</div><h3>Plusieurs styles</h3><p>Vous comparez plusieurs versions avant de choisir celle qui vous ressemble.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Comment ça <span class="gt">marche</span></h2>
+    <p class="lead">Trois étapes pour découvrir votre futur site.</p>
+    <div class="grid">
+      <div class="vc"><div class="step">1</div><h3>Vous recevez un code</h3><p>Un code personnel créé pour votre entreprise.</p></div>
+      <div class="vc"><div class="step">2</div><h3>Vous le saisissez ici</h3><p>Dans le champ « Accéder à votre maquette » plus bas.</p></div>
+      <div class="vc"><div class="step">3</div><h3>Vous choisissez</h3><p>Vous parcourez les styles et gardez celui que vous préférez.</p></div>
+    </div>
+  </section>
+  <section id="tarifs">
+    <h2><span class="gt">Tarifs</span></h2>
+    <p class="lead">Un prix clair : un paiement pour la création, puis un abonnement mensuel.</p>
+    <div class="grid">
+      <div class="vc price"><h3>Création du site</h3><div class="amt">300 €<small> une fois</small></div><p class="sub">Paiement unique</p><ul><li>Site vitrine sur mesure</li><li>Adapté au mobile</li><li>Choix entre plusieurs styles</li></ul></div>
+      <div class="vc price pro"><span class="tag">Ensuite</span><h3>Abonnement</h3><div class="amt">49 €<small> / mois</small></div><p class="sub">Pour un site</p><ul><li>Mise en ligne et hébergement</li><li>Suivi de votre site</li><li>Petites modifications</li></ul></div>
+    </div>
+  </section>
+  <section id="maquette">
+    <div class="codeBox">
+      <h2>Accéder à votre <span class="gt">maquette</span></h2>
+      <p class="lead" style="margin-bottom:26px">Saisissez le code personnel que je vous ai envoyé.</p>
+      <form id="f"><input id="code" aria-label="Code de la maquette" placeholder="VOTRE CODE" autocomplete="off" required><button class="btn" type="submit">Afficher ma maquette</button></form>
+      <p id="err" role="alert"></p>
+    </div>
+  </section>
+  <section id="contact">
+    <h2><span class="gt">Contact</span></h2>
+    <div class="grid" style="margin-top:30px">
+      <div class="vc"><h3>E-mail</h3><a href="mailto:bapt5255@gmail.com">bapt5255@gmail.com</a></div>
+      <div class="vc"><h3>Téléphone</h3><a href="tel:+33627234841">06 27 23 48 41</a></div>
+    </div>
+  </section>
+  <footer>Les maquettes sont des démonstrations non contractuelles.</footer>
+</div>
+</div>
+
+<div id="mock" data-v="1">
+  <div class="bar"><span id="who"></span><span id="vb" role="group" aria-label="Choisir une version"></span><button id="back">Quitter la maquette</button></div>
+  <div class="mnavw"><div class="in mnav"><b id="nm"></b><nav aria-label="Navigation de la maquette"><a href="#mhome" data-sc>Accueil</a><a href="#mserv" data-sc>Services</a><a href="#mreal" data-sc>Réalisations</a><a href="#mcontact" data-sc>Contact</a></nav></div></div>
+  <div class="in">
+    <header class="mhero" id="mhome">
+      <div><h1 id="mh"></h1><p id="mp"></p><a class="mbtn" href="#mcontact" data-sc>Nous contacter</a><a class="mbtn ghost" href="#mserv" data-sc>Nos services</a></div>
+      <div class="card big"><div class="photo"></div></div>
+    </header>
+    <section id="mserv"><h2>Nos services</h2><p class="mlead">Présentez en quelques lignes ce que vous faites de mieux.</p><div class="mgrid" id="sv"></div></section>
+    <section id="mreal"><h2>Nos réalisations</h2><p class="mlead">Un espace pour vos photos et vos plus beaux projets.</p><div class="mgrid" id="rj"></div></section>
+    <section><h2>Ils nous font confiance</h2><div class="two" style="margin-top:36px"><div class="card"><p class="quote">« Un travail soigné et une vraie écoute. »</p><p>Nom du client, ville</p></div><div class="card"><p class="quote">« Rapide, clair et professionnel. »</p><p>Nom du client, ville</p></div></div></section>
+    <section id="mcontact"><h2>Contact</h2><p class="mlead">Dites à vos visiteurs comment vous joindre.</p><div class="two"><div class="card"><h3>Écrivez-nous</h3><p>contact@votre-entreprise.fr</p></div><div class="card"><h3>Appelez-nous</h3><p>00 00 00 00 00</p></div></div></section>
+  </div>
+  <div class="cta">Cette maquette vous plaît ? Contactez-moi : <a href="mailto:bapt5255@gmail.com">bapt5255@gmail.com</a> ou <a href="tel:+33627234841">06 27 23 48 41</a></div>
+</div>
+
+<script>
+(function(){
+  var SECRET="change-moi-123"; // identique à generateur.html
+  var V=["Classique","Moderne","Élégante","Aurore","Minimal"];
+  var S=[
+   {h:"Votre savoir-faire mérite un site à sa hauteur.",p:"Un aperçu de ce que vos clients verront : votre activité mise en valeur, vos services expliqués simplement et un moyen rapide de vous joindre.",s:[["Service principal","Votre activité phare en deux phrases claires."],["Sur mesure","Vos prestations personnalisées."],["Conseil","Comment vous accompagnez chaque projet."],["Après-vente","Votre suivi, pour rassurer vos visiteurs."]],r:["Projet un","Projet deux","Projet trois"]},
+   {h:"Une table qui donne envie de pousser la porte.",p:"Présentez votre carte, votre ambiance et permettez de réserver en un geste.",s:[["La carte","Vos plats signature et produits de saison."],["Plats du jour","Mis à jour facilement."],["Événements","Anniversaires, repas de groupe, soirées."],["Réservation","Un numéro bien visible."]],r:["Notre salle","Nos plats","Notre équipe"]},
+   {h:"Un salon dont on sort avec le sourire.",p:"Montrez vos prestations, votre univers et facilitez la prise de rendez-vous.",s:[["Coupes","Femme, homme et enfant."],["Colorations","Du naturel au plus audacieux."],["Soins","Pour des cheveux en pleine forme."],["Rendez-vous","Un contact simple et rapide."]],r:["Avant / après","Notre salon","Nos coiffures"]},
+   {h:"Votre voiture entre de bonnes mains.",p:"Présentez vos prestations et donnez confiance dès la première visite.",s:[["Entretien","Vidange, freins, révision."],["Réparation","Diagnostic et remise en état."],["Pneus","Montage et équilibrage."],["Devis","Une demande de devis en un clic."]],r:["Notre atelier","Nos interventions","Notre équipe"]},
+   {h:"Un travail de qualité, fait pour durer.",p:"Mettez en avant votre métier, vos chantiers et votre sérieux.",s:[["Neuf","Des réalisations sur mesure."],["Rénovation","Redonner vie à l'existant."],["Dépannage","Une réponse rapide."],["Devis","Un chiffrage clair."]],r:["Chantier un","Chantier deux","Chantier trois"]}
+  ];
+  function h(s){var x=2166136261;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}return (x>>>0).toString(36)}
+  var $=function(i){return document.getElementById(i)};
+  function check(raw){
+    var c=raw.trim().toUpperCase().replace(/\s+/g,""),p=c.split("-");
+    if(p.length<3||!/^[A-Z0-9-]+$/.test(c)) return {err:"Code non reconnu. Vérifiez qu'il est copié en entier."};
+    var k=p.pop(),o=p.pop(),n=p.join("-");
+    if(!/^[0-9A-Z]{4}[0-9][0-9A-F]{6}$/.test(o)||("0000"+h(n+"|"+o+SECRET)).slice(-4).toUpperCase()!==k) return {err:"Code non reconnu. Vérifiez qu'il est copié en entier."};
+    if(Date.now()>=(parseInt(o.slice(0,3),36)+1)*864e5) return {err:"Ce code a expiré. Contactez-moi pour en recevoir un nouveau."};
+    return {ok:{n:n.split("-").map(function(w){return w.charAt(0)+w.slice(1).toLowerCase()}).join(" "),m:parseInt(o[3],36)||31,s:+o[4],c:o.slice(5)}};
+  }
+  function setBH(){$("mock").style.setProperty("--bh",document.querySelector("#mock .bar").offsetHeight+"px")}
+  function ver(v){
+    $("mock").dataset.v=v;
+    document.querySelectorAll("#vb button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.i==v)});
+  }
+  function open(o){
+    var m=$("mock"),d=S[o.s]||S[0],first=0,vb=$("vb");
+    $("vitrine").style.display="none";m.style.display="block";
+    $("who").textContent="Maquette préparée pour "+o.n;$("nm").textContent=o.n;
+    $("mh").textContent=d.h;$("mp").textContent=d.p;
+    $("sv").innerHTML=d.s.map(function(x){return '<div class="card"><div class="icon"></div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join("");
+    $("rj").innerHTML=d.r.map(function(x,i){return '<div class="card g'+(i+1)+'"><div class="photo"></div><h3>'+x+'</h3><p>Courte description du projet.</p></div>'}).join("");
+    vb.innerHTML="";
+    V.forEach(function(n,i){
+      if(!(o.m>>i&1))return; if(!first)first=i+1;
+      var b=document.createElement("button");b.textContent="Version "+n;b.dataset.i=i+1;b.onclick=function(){ver(i+1)};vb.appendChild(b);
+    });
+    vb.style.display=vb.children.length>1?"":"none";
+    if(o.c&&o.c!=="000000"){m.style.setProperty("--ac","#"+o.c);m.style.setProperty("--ac2","color-mix(in srgb,#"+o.c+" 55%,#fff)")}
+    else{m.style.removeProperty("--ac");m.style.removeProperty("--ac2")}
+    ver(first||1);setBH();window.scrollTo(0,0);
+  }
+  $("f").onsubmit=function(e){
+    e.preventDefault();var r=check($("code").value);
+    if(r.ok){$("err").textContent="";open(r.ok)}else $("err").textContent=r.err;
+  };
+  $("back").onclick=function(){$("mock").style.display="none";$("vitrine").style.display="block";$("code").value=""};
+  addEventListener("resize",setBH);
+  document.querySelectorAll("[data-sc]").forEach(function(a){
+    a.onclick=function(e){e.preventDefault();var t=document.querySelector(a.getAttribute("href"));if(t)t.scrollIntoView()}
+  });
+  /* effets de la page d'accueil : légers, uniquement transform/opacité */
+  document.querySelectorAll(".vc").forEach(function(c){
+    c.addEventListener("mousemove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")});
+  });
+})();
+</script>
+</body>
+</html>
